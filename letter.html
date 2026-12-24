@@ -1,0 +1,405 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Letter For You | Operation Forever</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* BACKGROUND */
+
+        .letter-page {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            overflow-x: hidden;
+            background: #e9dfd2;
+        }
+
+        .letter-page::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    rgba(255, 250, 242, 0.78),
+                    rgba(255, 250, 242, 0.78)
+                ),
+                url("assets/letter-bg.png") center/cover no-repeat;
+
+            z-index: 0;
+        }
+
+        /* MAIN CONTAINER */
+
+        .letter-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .letter-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 6vw, 55px);
+            font-weight: 500;
+            color: #49382c;
+            margin-bottom: 10px;
+        }
+
+        .letter-instruction {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #927b65;
+            line-height: 2;
+            margin-bottom: 45px;
+        }
+
+        /* ENVELOPE */
+
+        .envelope {
+            position: relative;
+            width: min(100%, 430px);
+            height: 270px;
+            margin: auto;
+            background: #ead5b7;
+            border-radius: 5px;
+
+            box-shadow:
+                0 20px 50px rgba(50, 30, 15, 0.22);
+
+            transition: opacity 0.7s, transform 0.7s;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #d9bd98;
+            clip-path: polygon(0 0, 50% 58%, 100% 0);
+            z-index: 2;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #e6caa6;
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            z-index: 3;
+        }
+
+        /* WAX SEAL */
+
+        .seal {
+            position: absolute;
+            z-index: 5;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+
+            background: #9d3434;
+            color: #f8e8c9;
+
+            border: 3px solid #c98d69;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 29px;
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+            transition: 0.4s;
+        }
+
+        .seal:hover {
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+
+        /* LETTER PAPER */
+
+        .letter-paper {
+            display: none;
+
+            width: 100%;
+            max-width: 750px;
+            max-height: 75vh;
+
+            overflow-y: auto;
+
+            margin: auto;
+            padding: 55px 55px;
+
+            background: #fffaf0;
+            border: 1px solid #d8c4a6;
+
+            box-shadow:
+                0 20px 60px rgba(50, 30, 15, 0.18);
+
+            animation: revealLetter 1.3s ease forwards;
+        }
+
+        .letter-paper h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 500;
+            color: #8c6041;
+            margin-bottom: 35px;
+        }
+
+        /* LETTER TEXT */
+
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            line-height: 1.9;
+            color: #49382c;
+
+            text-align: center;
+            white-space: pre-line;
+        }
+
+        .letter-text strong {
+            color: #9d3434;
+            font-weight: 700;
+        }
+
+        /* SIGNATURE */
+
+        .letter-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            line-height: 1.7;
+            color: #9d3434;
+            margin-top: 40px;
+        }
+
+        /* HOME BUTTON */
+
+        .back-home {
+            display: inline-block;
+            margin-top: 35px;
+
+            color: #795b42;
+            text-decoration: none;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            color: #9d3434;
+        }
+
+        /* ANIMATION */
+
+        @keyframes revealLetter {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 600px) {
+
+            .letter-page {
+                padding: 35px 15px;
+            }
+
+            .letter-paper {
+                padding: 40px 22px;
+                max-height: 78vh;
+            }
+
+            .letter-text {
+                font-size: 19px;
+                line-height: 1.85;
+            }
+
+            .envelope {
+                height: 220px;
+            }
+
+            .letter-instruction {
+                font-size: 9px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="letter-page">
+
+        <div class="letter-wrapper">
+
+            <!-- HEADING -->
+
+            <h1 class="letter-heading">
+                A Letter For You
+            </h1>
+
+            <p class="letter-instruction" id="instruction">
+                A LITTLE MESSAGE FROM THE HEART
+                <br><br>
+                TAP THE SEAL TO OPEN
+            </p>
+
+
+            <!-- CLOSED ENVELOPE -->
+
+            <div class="envelope" id="envelope">
+
+                <button
+                    class="seal"
+                    id="openSeal"
+                    aria-label="Open letter"
+                    type="button">
+
+                    ♥ 
+
+                </button>
+
+            </div>
+
+
+            <!-- OPENED LETTER -->
+
+            <article class="letter-paper" id="letterPaper">
+
+                <h2>
+                    To My Dearest Amma & Acha ❤️
+                </h2>
+
+
+                <div class="letter-text">
+
+I don't really know where to begin, but there are a few things I've always wanted to say.
+
+Amma, I know I've hurt you many times. There have been moments when I didn't understand your feelings, ignored your words, and behaved in ways that made you sad. Looking back, I genuinely feel sorry for all those moments.
+
+You have always loved me, cared for me, and wanted the best for me. Sometimes I may not have shown how much I appreciate everything you do. But please know that your love means more to me than I could ever explain.
+
+<strong>Amma, I'm truly sorry for the times I've made you cry or feel sad. I never wanted to hurt your heart. I love you more than my words can express.</strong>
+
+Acha, thank you for always being there and for everything you do for our family. I love and respect you so much.
+
+Both of you are the most precious people in my life. Your journey together has given me the most beautiful gift — our family.
+
+On this special anniversary, I wish you both endless happiness, good health, and countless beautiful memories together.
+
+I may not be the perfect son, but I promise to keep trying to become someone who makes you both proud and happy.
+
+<strong>Happy Wedding Anniversary, Amma & Acha! ❤️</strong>
+
+                </div>
+
+
+                <div class="letter-signature">
+
+                    With all my love,
+
+                    <br><br>
+
+                    <strong>Your SACHU ❤️</strong>
+
+                </div>
+
+            </article>
+
+
+            <!-- BACK BUTTON -->
+
+            <a href="index.html" class="back-home">
+                ← BACK TO HOME
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+    <script>
+
+        const seal = document.getElementById("openSeal");
+
+        const envelope = document.getElementById("envelope");
+
+        const paper = document.getElementById("letterPaper");
+
+        const instruction = document.getElementById("instruction");
+
+        seal.addEventListener("click", function () {
+
+            seal.disabled = true;
+
+            envelope.style.opacity = "0";
+
+            envelope.style.transform =
+                "translateY(-30px) scale(0.9)";
+
+            instruction.style.display = "none";
+
+            setTimeout(function () {
+
+                envelope.style.display = "none";
+
+                paper.style.display = "block";
+
+            }, 700);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```

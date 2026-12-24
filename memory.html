@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Beautiful Beginning</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="memory-page">
+  <img class="memory-full" src="assets/memory-photo.png" alt="A treasured wedding-day memory">
+  <div class="memory-overlay">
+    <p>A BEAUTIFUL BEGINNING</p>
+    <a href="index1.html">Continue to your celebration <span>→</span></a>
+  </div>
+  <script>
+    if (sessionStorage.getItem('anniversaryUnlocked') !== 'yes') location.replace('login.html');
+  </script>
+</body></html>

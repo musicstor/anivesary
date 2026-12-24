@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Wedding Anniversary</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <div class="home-shade"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html">OPERATION <span>FOREVER</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="#" class="soon" title="This page will be added next">Our Story</a>
+      <a href="#" class="soon" title="This page will be added next">Memories</a>
+      <a href="#" class="soon" title="This page will be added next">Our Family</a>
+      <a href="#" class="soon" title="This page will be added next">Our Film</a>
+      <a href="#" class="soon" title="This page will be added next">A Letter</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <p class="eyebrow reveal">A lifetime of love · A thousand memories</p>
+    <h1 class="reveal delay-1">Happy Wedding<br><em>Anniversary</em></h1>
+    <div class="gold-line reveal delay-2"></div>
+    <p class="date reveal delay-2">23 <span>·</span> DECEMBER</p>
+    <a class="explore reveal delay-3" href="letter.html">A LETTER FOR YOU <span>↗</span></a>
+  </main>
+
+  <div class="music-player" aria-label="Background music player">
+    <span class="music-note">♫</span>
+    <div class="music-copy"><strong>Our song</strong><small>Kadha Thudarum · soft volume</small></div>
+    <audio id="bgSong" src="assets/song.mp3" preload="metadata" loop></audio>
+    <button id="musicToggle" type="button" aria-label="Play background music">▶</button>
+    <label class="volume-wrap" title="Music volume"><span>VOL</span><input id="volume" type="range" min="0" max="0.35" step="0.01" value="0.16"></label>
+  </div>
+  <footer class="home-footer">Made with love, for two hearts and one beautiful journey.</footer>
+  <script>
+    const audio = document.getElementById('bgSong');
+    const toggle = document.getElementById('musicToggle');
+    const volume = document.getElementById('volume');
+    audio.volume = Number(volume.value);
+    toggle.addEventListener('click', async () => {
+      if (audio.paused) {
+        try { await audio.play(); toggle.textContent = 'Ⅱ'; toggle.setAttribute('aria-label','Pause background music'); }
+        catch { toggle.textContent = '▶'; }
+      } else {
+        audio.pause(); toggle.textContent = '▶'; toggle.setAttribute('aria-label','Play background music');
+      }
+    });
+    volume.addEventListener('input', () => audio.volume = Number(volume.value));
+    audio.addEventListener('ended', () => { toggle.textContent = '▶'; });
+    document.querySelectorAll('.soon').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); alert('This page is coming in the next stage of the anniversary website.');
+    }));
+  </script>
+</body></html>
